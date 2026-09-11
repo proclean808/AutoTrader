@@ -1,0 +1,31 @@
+name: paper-long-only
+version: 1
+account_mode: paper
+side: long_only
+max_positions: 1
+max_notional_pct: 0.20
+rotation_margin_bps: 15
+buffer_bps: 8
+confirmation_interval_ms: 5000
+# Band is policy, not adapter code. Covers fees, rounding, fractional px.
+cash_band_usd: 1.00
+fee_bps: 1
+slippage_bps: 5
+starting_cash: 100000
+max_cycle_qty: 10
+forced_skip_predicates:
+  - REGIME_NOT_ALLOWED
+  - VWAP_NOT_CONFIRMED
+  - RS_NOT_POSITIVE
+  - VOLUME_NOT_CONFIRMED
+  - CONFIRMATION_INTERVAL
+  - ROTATION_MARGIN_NOT_MET
+blocks:
+  - autonomous_paper_rotation
+  - voice_mutations
+  - parameter_promotion
+prohibits:
+  - live_capital
+  - model_to_broker
+  - second_writer
+  - nautilus_lean_live
